@@ -1,0 +1,90 @@
+{
+  "skill_name": "pine-script-builder",
+  "evals": [
+    {
+      "id": 1,
+      "name": "user-describes-crossover-indicator",
+      "prompt": "Build a Pine Script v6 indicator for me. The logic is: buy when the fast moving average (9-period SMA) crosses above the slow moving average (21-period SMA), and sell when the fast crosses below the slow. Plot both MAs with different colors, show buy/sell arrows, and add TradingView alerts. Make the periods configurable with inputs.",
+      "expected_output": "A complete .pine file with configurable MAs, crossover signals, arrows, and alerts.",
+      "files": [],
+      "assertions": [
+        {"name": "uses-v6-directive", "description": "File starts with //@version=6"},
+        {"name": "uses-indicator-declaration", "description": "Uses indicator() function"},
+        {"name": "has-sma-calculations", "description": "Uses ta.sma() for moving averages"},
+        {"name": "has-crossover-logic", "description": "Uses ta.crossover() or ta.crossunder()"},
+        {"name": "has-input-parameters", "description": "Uses input.int() for configurable periods"},
+        {"name": "has-plotshape-signals", "description": "Uses plotshape() for BUY/SELL markers"},
+        {"name": "has-alertcondition", "description": "Uses alertcondition() for TradingView alerts"},
+        {"name": "explicit-dynamic-requests", "description": "Has dynamic_requests=false in declaration"}
+      ]
+    },
+    {
+      "id": 2,
+      "name": "user-describes-range-indicator",
+      "prompt": "I want an indicator that detects range-bound (consolidating) markets. It should mark periods where price stays within a narrow band, using ATR to define what 'narrow' means. When the range breaks (price exits the band), draw a signal. Use a separate pane with areas. Make the lookback period and ATR multiplier configurable.",
+      "expected_output": "A .pine file with range detection, ATR-based band calculation, breakout signals, and pane visualization.",
+      "files": [],
+      "assertions": [
+        {"name": "uses-v6-directive", "description": "File starts with //@version=6"},
+        {"name": "uses-ta-atr", "description": "Uses ta.atr() for volatility measurement"},
+        {"name": "has-range-calculation", "description": "Calculates highest/lowest over lookback period"},
+        {"name": "has-input-parameters", "description": "Uses input.int() and input.float()"},
+        {"name": "has-range-fill", "description": "Uses fill() or bgcolor() for range visualization"},
+        {"name": "has-breakout-signal", "description": "Has plotshape() or label for breakouts"},
+        {"name": "uses-color-new", "description": "Uses color.new() for transparency (no transp)"},
+        {"name": "explicit-dynamic-requests", "description": "Has dynamic_requests=false"}
+      ]
+    },
+    {
+      "id": 3,
+      "name": "user-describes-pivot-levels",
+      "prompt": "Create a Pine Script v6 indicator that automatically detects swing highs and swing lows using pivot detection. Draw horizontal lines at each swing high and low level. Color them red for resistance and green for support. Make the pivot lookback configurable and clean up old lines so we don't exceed object limits.",
+      "expected_output": "A .pine file with pivot detection, line management, and configurable lookback.",
+      "files": [],
+      "assertions": [
+        {"name": "uses-v6-directive", "description": "File starts with //@version=6"},
+        {"name": "has-pivot-detection", "description": "Uses ta.pivothigh() or ta.pivotlow()"},
+        {"name": "has-line-objects", "description": "Uses line.new() for horizontal levels"},
+        {"name": "has-line-cleanup", "description": "Uses line.delete() to manage object limits"},
+        {"name": "has-configurable-lookback", "description": "Uses input.int() for pivot lookback"},
+        {"name": "uses-color-new", "description": "Uses color.new() for transparency"},
+        {"name": "uses-var-state", "description": "Uses var for persistent state variables"},
+        {"name": "explicit-dynamic-requests", "description": "Has dynamic_requests=false"}
+      ]
+    },
+    {
+      "id": 4,
+      "name": "user-describes-mtm-strategy",
+      "prompt": "Build a strategy script in Pine Script v6 that backtests a momentum-based system. Enter long when RSI(14) crosses above 30 (exiting oversold) AND price closes above the 50 SMA. Enter short when RSI crosses below 70 (exiting overbought) AND price closes below the 50 SMA. Use strategy.entry and strategy.exit. Include proper backtesting settings: 1% commission, 2-slippage, 10% equity per trade. Add a take-profit at 2x ATR and stop-loss at 1x ATR.",
+      "expected_output": "A complete .pine strategy file with entry/exit logic, risk management, and backtesting parameters.",
+      "files": [],
+      "assertions": [
+        {"name": "uses-strategy-declaration", "description": "Uses strategy() function"},
+        {"name": "uses-rsi-calculation", "description": "Uses ta.rsi() for momentum"},
+        {"name": "uses-sma-trend-filter", "description": "Uses ta.sma() for trend filter"},
+        {"name": "has-entry-logic", "description": "Uses strategy.entry() for trades"},
+        {"name": "has-exit-logic", "description": "Uses strategy.exit() with SL and TP"},
+        {"name": "has-atr-risk", "description": "Uses ta.atr() for dynamic SL/TP levels"},
+        {"name": "has-proper-settings", "description": "Has commission, slippage, and equity settings"},
+        {"name": "explicit-dynamic-requests", "description": "Has dynamic_requests=false"}
+      ]
+    },
+    {
+      "id": 5,
+      "name": "user-describes-mtf-confirmation",
+      "prompt": "I need a Pine Script v6 indicator that shows me the daily trend direction on my lower timeframe chart. Use request.security to get the daily close and compare it to the daily 50 SMA. If daily close > daily SMA, show a green background (bullish bias). If daily close < daily SMA, show a red background (bearish bias). Also plot the daily SMA value as a horizontal line on the current chart. Make the higher timeframe and MA period configurable via inputs.",
+      "expected_output": "A .pine file with multi-timeframe data, trend bias coloring, and MTF line plotting.",
+      "files": [],
+      "assertions": [
+        {"name": "uses-v6-directive", "description": "File starts with //@version=6"},
+        {"name": "uses-request-security", "description": "Uses request.security() for HTF data"},
+        {"name": "uses-lookahead-off", "description": "Uses lookahead=barmerge.lookahead_off"},
+        {"name": "has-htf-history-offset", "description": "Uses [1] offset to prevent repainting"},
+        {"name": "has-background-color", "description": "Uses bgcolor() for trend bias indication"},
+        {"name": "has-configurable-inputs", "description": "Uses input.timeframe() and input.int()"},
+        {"name": "uses-ta-sma", "description": "Uses ta.sma() for trend calculation"},
+        {"name": "explicit-dynamic-requests", "description": "Has dynamic_requests=false"}
+      ]
+    }
+  ]
+}

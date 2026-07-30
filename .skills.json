@@ -1,0 +1,38 @@
+{
+  "name": "pine-script-builder",
+  "version": "1.0.0",
+  "description": "Universal Pine Script indicator builder — takes any user-described trading logic and converts it into professional TradingView code. Includes static analysis, repainting detection, v6 migration checks, screenshot-to-code conversion, code auditing, and iterative refinement.",
+  "author": "pine-script-builder",
+  "license": "MIT",
+  "keywords": [
+    "tradingview",
+    "pine-script",
+    "pine-script-v6",
+    "indicator-builder",
+    "trading-strategy",
+    "technical-analysis",
+    "pine-validator",
+    "trading",
+    "pine-script-generator",
+    "indicator-development"
+  ],
+  "tags": [
+    "trading",
+    "pine-script",
+    "tradingview",
+    "indicators",
+    "pine-v6",
+    "code-generator"
+  ],
+  "compatibility": {
+    "agents": ["claude-code", "cursor", "codex", "opencode", "windsurf"],
+    "environments": ["terminal", "claude-desktop"]
+  },
+  "skills": [
+    {
+      "name": "pine-script-builder",
+      "description": "Build professional TradingView Pine Script indicators and strategies from user-described logic. Use when the user wants to create, review, or debug any custom Pine Script indicator — including custom technical indicators, multi-condition strategies, crossover systems, pivot-based levels, session filters, or any trading logic they describe in plain English. Handles v6 migration, repainting prevention, and best-practice enforcement.",
+      "path": "."
+    }
+  ]
+}
